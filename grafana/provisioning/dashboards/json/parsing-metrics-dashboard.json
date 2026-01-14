@@ -1,0 +1,233 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Parsing Metrics Dashboard",
+    "description": "Dashboard showing parsing performance metrics",
+    "tags": ["micrometer", "parsing", "metrics"],
+    "timezone": "browser",
+    "schemaVersion": 16,
+    "version": 1,
+    "refresh": "5s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Successful vs Failed Parsing Operations",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+        "targets": [
+          {
+            "expr": "rate(parser_parsing_successful_total[5m])",
+            "legendFormat": "Successful Parsing"
+          },
+          {
+            "expr": "rate(parser_parsing_failed_total[5m])",
+            "legendFormat": "Failed Parsing"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Operations/sec",
+            "format": "ops"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Parsing Duration",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(parser_parsing_duration_seconds_bucket[5m]))",
+            "legendFormat": "P95 Duration"
+          },
+          {
+            "expr": "histogram_quantile(0.99, rate(parser_parsing_duration_seconds_bucket[5m]))",
+            "legendFormat": "P99 Duration"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Duration (seconds)",
+            "format": "s"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "URL Parsing Duration by URL",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(parser_url_parsing_duration_seconds_bucket[5m]))",
+            "legendFormat": "P95 Duration - {{url}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Duration (seconds)",
+            "format": "s"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Vacancies Saved to Database",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+        "targets": [
+          {
+            "expr": "rate(parser_saved_to_db_total[5m])",
+            "legendFormat": "Vacancies Saved"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Vacancies/sec",
+            "format": "short"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Active Parsing Tasks",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+        "targets": [
+          {
+            "expr": "parser_active_tasks",
+            "legendFormat": "Active Tasks"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Tasks",
+            "format": "short"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Total Parsed Vacancies",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+        "targets": [
+          {
+            "expr": "parser_total_vacancies",
+            "legendFormat": "Total Vacancies"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Vacancies",
+            "format": "short"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Processed Tasks Rate",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 },
+        "targets": [
+          {
+            "expr": "rate(parser_tasks_processed_total[5m])",
+            "legendFormat": "Processed Tasks"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Tasks/sec",
+            "format": "ops"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Parsing Time Distribution",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 24 },
+        "targets": [
+          {
+            "expr": "rate(parser_parsing_time_distribution_sum[5m]) / rate(parser_parsing_time_distribution_count[5m])",
+            "legendFormat": "Avg Parsing Time (ms)"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Time (ms)",
+            "format": "ms"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Vacancy Processing Distribution",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 32 },
+        "targets": [
+          {
+            "expr": "rate(parser_vacancy_processing_distribution_sum[5m]) / rate(parser_vacancy_processing_distribution_count[5m])",
+            "legendFormat": "Avg Vacancies Processed"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Vacancies",
+            "format": "short"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Parser Type Processed",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 32 },
+        "targets": [
+          {
+            "expr": "rate(parser_type_processed_total[5m])",
+            "legendFormat": "{{parser_type}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Operations/sec",
+            "format": "ops"
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "title": "Parser Type Duration",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 40 },
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(parser_type_duration_seconds_bucket[5m]))",
+            "legendFormat": "P95 - {{parser_type}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Duration (seconds)",
+            "format": "s"
+          }
+        ]
+      }
+    ],
+    "templating": {
+      "list": [
+        {
+          "name": "application",
+          "type": "query",
+          "query": "label_values(application)",
+          "refresh": 1,
+          "includeAll": true,
+          "allValue": ".*",
+          "multi": true
+        }
+      ]
+    }
+  }
+}
